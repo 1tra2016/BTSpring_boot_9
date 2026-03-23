@@ -13,6 +13,20 @@ import java.util.stream.Collectors;
 @RestControllerAdvice
 public class GlobalExceptionHandler {
 
+    // ===== NOT FOUND (404) =====
+    @ExceptionHandler(ResourceNotFoundException.class)
+    @ResponseStatus(HttpStatus.NOT_FOUND)
+    public ApiResponse<Object> handleNotFound(ResourceNotFoundException ex) {
+        return ApiResponse.error(404, ex.getMessage());
+    }
+
+    // ===== DUPLICATE (409) =====
+    @ExceptionHandler(DuplicateResourceException.class)
+    @ResponseStatus(HttpStatus.CONFLICT)
+    public ApiResponse<Object> handleDuplicate(DuplicateResourceException ex) {
+        return ApiResponse.error(409, ex.getMessage());
+    }
+
     // ===== VALIDATION ERROR (@Valid) =====
     @ResponseStatus(HttpStatus.BAD_REQUEST)
     @ExceptionHandler(MethodArgumentNotValidException.class)
