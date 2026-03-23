@@ -4,6 +4,8 @@ import com.example.demo.dto.ApiResponse;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MaxUploadSizeExceededException;
+import org.springframework.web.multipart.MultipartException;
 
 import java.time.LocalDateTime;
 import java.util.HashMap;
@@ -25,6 +27,25 @@ public class GlobalExceptionHandler {
     @ResponseStatus(HttpStatus.CONFLICT)
     public ApiResponse<Object> handleDuplicate(DuplicateResourceException ex) {
         return ApiResponse.error(409, ex.getMessage());
+    }
+
+
+    @ExceptionHandler(InvalidFileException.class)
+    @ResponseStatus(HttpStatus.BAD_REQUEST)
+    public ApiResponse<Object> handleInvalidFile(InvalidFileException ex) {
+        return ApiResponse.error(400, null, ex.getMessage());
+    }
+
+    @ExceptionHandler(MaxUploadSizeExceededException.class)
+    @ResponseStatus(HttpStatus.BAD_REQUEST)
+    public ApiResponse<Object> handleMaxSize(MaxUploadSizeExceededException ex) {
+        return ApiResponse.error(400, "File vượt quá dung lượng cho phép");
+    }
+
+    @ExceptionHandler(MultipartException.class)
+    @ResponseStatus(HttpStatus.BAD_REQUEST)
+    public ApiResponse<Object> handleMultipart(MultipartException ex) {
+        return ApiResponse.error(400, "Lỗi upload file");
     }
 
     // ===== VALIDATION ERROR (@Valid) =====
